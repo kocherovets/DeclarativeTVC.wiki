@@ -16,7 +16,8 @@ class SimpleCell: StoryboardTableViewCell {
 }
 ```
 При создании ячейки из сториборда **нужно** в качестве идентификатора ячейкии в сторибоарде указать названиие класса.
-<img width="259" alt="Screenshot 2020-02-08 at 22 55 43" src="https://user-images.githubusercontent.com/4235844/74092042-1e496180-4ad0-11ea-84f5-12830c6dfe8f.png">
+
+<img width="259" alt="Screenshot 2020-02-08 at 22 55 43" src="https://user-images.githubusercontent.com/4235844/74092042-1e496180-4ad0-11ea-84f5-12830c6dfe8f.png">&nbsp
 <img width="260" alt="Screenshot 2020-02-08 at 22 55 53" src="https://user-images.githubusercontent.com/4235844/74092044-1ee1f800-4ad0-11ea-9b3b-23230007a210.png">
 
 
