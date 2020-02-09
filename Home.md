@@ -20,6 +20,12 @@ class SimpleCell: StoryboardTableViewCell {
 <img width="259" alt="Screenshot 2020-02-08 at 22 55 43" src="https://user-images.githubusercontent.com/4235844/74092042-1e496180-4ad0-11ea-84f5-12830c6dfe8f.png">
 <img width="260" alt="Screenshot 2020-02-08 at 22 55 53" src="https://user-images.githubusercontent.com/4235844/74092044-1ee1f800-4ad0-11ea-9b3b-23230007a210.png">
 
+###  Xib
+Ячейка должна быть унаследована от класса XibTableViewCell.
+```swift
+class SimpleCell: XibTableViewCell {
+    @IBOutlet weak var titleLabel: UILabel!
+}
+```
+При создании ячейки из xib **нужно** в качестве имени файла xib использовать имя класса.
 
-
-k
