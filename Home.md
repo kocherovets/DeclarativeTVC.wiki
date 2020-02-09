@@ -110,7 +110,7 @@ struct SimpleCellVM: CellModel, SelectableCellModel {
     }
 }
 ```
-## Заголовки секций
+## Секции
 Заголовки и подвалы реализованы аналогично ячейкам. Строятся они на базе UITableViewCell, а не UIView.
 ```swift
 class HeaderView: UITableViewCell {
@@ -212,3 +212,34 @@ open class TableDS: NSObject, UITableViewDelegate, UITableViewDataSource {
     open func set(tableView: UITableView?, model: TableModel, animations: DeclarativeTVC.Animations? = nil) {
 ```
 **Нельзя** применять TableDS к tableView из UITableViewController. В этом случае используйте DeclarativeTVC.
+## Анимации
+При обновлениии данных таблицы можно задать анимацию для этого обновления. 
+```swift
+public extension DeclarativeTVC {
+
+    struct Animations: Equatable {
+        let deleteSectionsAnimation: UITableView.RowAnimation
+        let insertSectionsAnimation: UITableView.RowAnimation
+        let reloadSectionsAnimation: UITableView.RowAnimation
+        let deleteRowsAnimation: UITableView.RowAnimation
+        let insertRowsAnimation: UITableView.RowAnimation
+        let reloadRowsAnimation: UITableView.RowAnimation
+```
+По умолчанию обновление происходит без анимации.
+```swift
+    open func set(rows: [CellAnyModel], animations: DeclarativeTVC.Animations? = nil) {
+```
+В библиотеке есть одна предопределенная анимация, остальные делаются подобным образом.
+```swift
+    static let fadeAnimations = Animations(deleteSectionsAnimation: .fade,
+                                           insertSectionsAnimation: .fade,
+                                           reloadSectionsAnimation: .fade,
+                                           deleteRowsAnimation: .fade,
+                                           insertRowsAnimation: .fade,
+                                           reloadRowsAnimation: .fade)
+
+...
+
+        set(rows: rows, animations: DeclarativeTVC.fadeAnimations)
+
+```
