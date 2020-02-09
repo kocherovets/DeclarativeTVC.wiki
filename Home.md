@@ -104,7 +104,7 @@ struct SimpleCellVM: CellModel, SelectableCellModel {
 
     var height: CGFloat? { 200 }
 
-   func hash(into hasher: inout Hasher) {
+    func hash(into hasher: inout Hasher) {
         hasher.combine(titleText)
         hasher.combine("custom")
     }
