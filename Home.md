@@ -157,3 +157,29 @@ public struct TableSection {
     public var rows: [CellAnyModel]
 
 ```
+Простейшая таблица может быть реализована таким образом
+```swift
+class TVC: DeclarativeTVC {
+
+    var rows: [CellAnyModel] {
+         didSet {
+            set(rows: rows)
+         }
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+   
+        rows = [
+            SimpleCellVM(
+                titleText: "1",
+                selectCommand: Command { print(1) }
+            ),
+            SimpleCellVM(
+                titleText: "2",
+                selectCommand: Command { print(2) }
+            )
+        ]
+    }
+}
+```
