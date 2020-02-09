@@ -53,3 +53,33 @@ struct SimpleCellVM: CellModel {
 }
 ```
 В ней обычно нужно описать поля, из которых потом будет заполняться ячейка, и создать метод `apply(to`.
+## Выбираемые ячейки
+В модели можно реализовать протокол SelectableCellModel, чтобы ячейку можно было выбрать.
+```swift
+struct SimpleCellVM: CellModel, SelectableCellModel {
+
+    let titleText: String?
+    let selectCommand: Command
+
+    func apply(to cell: SimpleCell) {
+
+        cell.titleLabel.text = titleText
+    }
+}
+```
+## Высота ячейки
+По умолчанию высота ячейки рассчитывается с помощью auto layout, но можно и задать ее программно.
+```swift
+struct SimpleCellVM: CellModel, SelectableCellModel {
+
+    let titleText: String?
+    let selectCommand: Command
+
+    func apply(to cell: SimpleCell) {
+
+        cell.titleLabel.text = titleText
+    }
+
+    var height: CGFloat? { 200 }
+}
+```
