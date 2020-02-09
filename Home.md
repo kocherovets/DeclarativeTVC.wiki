@@ -240,6 +240,6 @@ public extension DeclarativeTVC {
 
 ...
 
-        set(rows: rows, animations: DeclarativeTVC.fadeAnimations)
+    set(rows: rows, animations: DeclarativeTVC.fadeAnimations)
 
 ```
