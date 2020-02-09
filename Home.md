@@ -216,34 +216,39 @@ class TVC: DeclarativeTVC {
 ```swift
     private func tableWithSections() -> [TableSection] {
         [
-            TableSection(header: nil,
-                         rows: [
-                             SelectAnimationsCellVM(titleText: "Select animations",
-                                                    animationText: state.animationsTitle,
-                                                    selectCommand: Command {
-                                                        self.show(SelectAnimationsVC.self)
-                                                    }),
-                             ApplyAnimationsCellVM(titleText: "Apply animations",
-                                                   selectCommand: Command {
-                                                       state.detailType = .tableWithSections2
-                                                       self.reload()
-                                                   })
-                         ],
-                         footer: nil),
-            TableSection(header: HeaderViewVM(titleText: "Header 1"),
-                         rows: [
-                             SimpleCellVM(titleText: "Paragraph 11"),
-                             SimpleCellVM(titleText: "Paragraph 12"),
-                             SimpleCellVM(titleText: "Paragraph 13"),
-                         ],
-                         footer: nil),
-            TableSection(header: HeaderViewVM(titleText: "Header 2"),
-                         rows: [
-                             SimpleCellVM(titleText: "Paragraph 21"),
-                             SimpleCellVM(titleText: "Paragraph 22"),
-                             SimpleCellVM(titleText: "Paragraph 23")
-                         ],
-                         footer: nil),
+            TableSection(
+                header: nil,
+                rows: [
+                    SelectAnimationsCellVM(
+                        titleText: "Select animations",
+                        animationText: state.animationsTitle,
+                        selectCommand: Command {
+                            self.show(SelectAnimationsVC.self)
+                        }),
+                    ApplyAnimationsCellVM(
+                        titleText: "Apply animations",
+                        selectCommand: Command {
+                            state.detailType = .tableWithSections2
+                            self.reload()
+                        })
+                ],
+                footer: nil),
+            TableSection(
+                header: HeaderViewVM(titleText: "Header 1"),
+                rows: [
+                    SimpleCellVM(titleText: "Paragraph 11"),
+                    SimpleCellVM(titleText: "Paragraph 12"),
+                    SimpleCellVM(titleText: "Paragraph 13"),
+                ],
+                footer: nil),
+            TableSection(
+                header: HeaderViewVM(titleText: "Header 2"),
+                rows: [
+                    SimpleCellVM(titleText: "Paragraph 21"),
+                    SimpleCellVM(titleText: "Paragraph 22"),
+                    SimpleCellVM(titleText: "Paragraph 23")
+                ],
+                footer: nil),
         ]
     }
 ```
