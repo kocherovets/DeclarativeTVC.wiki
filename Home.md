@@ -202,3 +202,13 @@ class TVC: DeclarativeTVC {
     }
 }
 ```
+### TableDS
+Использование TableDS отличается от использования DeclarativeTVC тем, что нужно еще при задании вьюмоделей задавать и tableView.
+```swift
+open class TableDS: NSObject, UITableViewDelegate, UITableViewDataSource {
+
+    open func set(tableView: UITableView?, rows: [CellAnyModel], animations: DeclarativeTVC.Animations? = nil) {
+
+    open func set(tableView: UITableView?, model: TableModel, animations: DeclarativeTVC.Animations? = nil) {
+```
+**Нельзя** применять TableDS к tableView из UITableViewController. В этом случае используйте DeclarativeTVC.
