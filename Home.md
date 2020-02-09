@@ -31,4 +31,10 @@ class SimpleCell: XibTableViewCell {
 
 <img width="255" alt="Screenshot 2020-02-09 at 10 02 24" src="https://user-images.githubusercontent.com/4235844/74097960-50d07a00-4b23-11ea-9772-648004290c6e.png">
 
-
+###  Программные ячейки
+Ячейка должна быть унаследована от класса CodedTableViewCell.
+```swift
+class SimpleCell: CodedTableViewCell {
+    @IBOutlet weak var titleLabel: UILabel!
+}
+```
