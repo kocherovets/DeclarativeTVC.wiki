@@ -90,3 +90,23 @@ let c1 = Command { print(1) }
 
 let c2 = Command(id: "custom") { print(1) }
 ```
+Если расчета хеша из коробки недостаточно то можно определить расчет хеша вручную
+```swift
+struct SimpleCellVM: CellModel, SelectableCellModel {
+
+    let titleText: String?
+    let selectCommand: Command
+
+    func apply(to cell: SimpleCell) {
+
+        cell.titleLabel.text = titleText
+    }
+
+    var height: CGFloat? { 200 }
+
+   func hash(into hasher: inout Hasher) {
+        hasher.combine(titleText)
+        hasher.combine("custom")
+    }
+}
+```
