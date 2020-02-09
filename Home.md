@@ -90,7 +90,7 @@ let c1 = Command { print(1) }
 
 let c2 = Command(id: "custom") { print(1) }
 ```
-Если расчета хеша из коробки недостаточно то можно определить расчет хеша вручную
+Если расчета хеша из коробки недостаточно, то можно определить расчет хеша вручную
 ```swift
 struct SimpleCellVM: CellModel, SelectableCellModel {
 
