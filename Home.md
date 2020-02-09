@@ -23,7 +23,7 @@ class SimpleCell: StoryboardTableViewCell {
 ###  Xib
 Ячейка должна быть унаследована от класса XibTableViewCell.
 ```swift
-class SimpleCell: XibTableViewCell {
+class SimpleXibCellVM: XibTableViewCell {
     @IBOutlet weak var titleLabel: UILabel!
 }
 ```
@@ -34,7 +34,7 @@ class SimpleCell: XibTableViewCell {
 ###  Программные ячейки
 Ячейка должна быть унаследована от класса CodedTableViewCell.
 ```swift
-class SimpleCell: CodedTableViewCell {
+class SimpleCodeCellVM: CodedTableViewCell {
     @IBOutlet weak var titleLabel: UILabel!
 }
 ```
@@ -202,6 +202,52 @@ class TVC: DeclarativeTVC {
     }
 }
 ```
+Вариант с различными типами ячеек
+```swift
+    private func tableRowThreeTypes() -> [CellAnyModel] {
+        [
+            SimpleCellVM(titleText: "Storyboard cell"),
+            SimpleXibCellVM(titleText: "Xib cell"),
+            SimpleCodeCellVM(titleText: "Coded cell.")
+        ]
+    }
+```
+Вариант с секциямии
+```swift
+    private func tableWithSections() -> [TableSection] {
+        [
+            TableSection(header: nil,
+                         rows: [
+                             SelectAnimationsCellVM(titleText: "Select animations",
+                                                    animationText: state.animationsTitle,
+                                                    selectCommand: Command {
+                                                        self.show(SelectAnimationsVC.self)
+                                                    }),
+                             ApplyAnimationsCellVM(titleText: "Apply animations",
+                                                   selectCommand: Command {
+                                                       state.detailType = .tableWithSections2
+                                                       self.reload()
+                                                   })
+                         ],
+                         footer: nil),
+            TableSection(header: HeaderViewVM(titleText: "Header 1"),
+                         rows: [
+                             SimpleCellVM(titleText: "Paragraph 11"),
+                             SimpleCellVM(titleText: "Paragraph 12"),
+                             SimpleCellVM(titleText: "Paragraph 13"),
+                         ],
+                         footer: nil),
+            TableSection(header: HeaderViewVM(titleText: "Header 2"),
+                         rows: [
+                             SimpleCellVM(titleText: "Paragraph 21"),
+                             SimpleCellVM(titleText: "Paragraph 22"),
+                             SimpleCellVM(titleText: "Paragraph 23")
+                         ],
+                         footer: nil),
+        ]
+    }
+```
+
 ### TableDS
 Использование TableDS отличается от использования DeclarativeTVC тем, что нужно еще при задании вьюмоделей задавать и tableView.
 ```swift
