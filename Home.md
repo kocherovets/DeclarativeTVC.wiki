@@ -110,3 +110,12 @@ struct SimpleCellVM: CellModel, SelectableCellModel {
     }
 }
 ```
+## Создание таблицы
+Если таблица создается в варианте UITableViewController, то с этой библиотекой нужно использовать DeclarativeTVC.
+```swift
+open class DeclarativeTVC: UITableViewController {
+```
+Если в варианте UITaleView, то используется TableDS.
+```swift
+open class TableDS: NSObject, UITableViewDelegate, UITableViewDataSource {
+```
